@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://yn615qfp6whj"]
+
+[ext_resource type="Shader" uid="uid://ccth82yab5rsh" path="res://shaders/buck.gdshader" id="1_tctqu"]
+[ext_resource type="PackedScene" uid="uid://cgv25l8pgjqc3" path="res://scenes/transition.tscn" id="2_d7js4"]
+[ext_resource type="PackedScene" uid="uid://dy5fwy7xdnh0g" path="res://scenes/fade_in.tscn" id="3_eendq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sqa0i"]
+shader = ExtResource("1_tctqu")
+shader_parameter/exposure = 1.0
+shader_parameter/contrast = 1.05
+shader_parameter/saturation = 0.9
+shader_parameter/enable_pixelate = true
+shader_parameter/pixel_factor = 3.0
+shader_parameter/enable_posterize = true
+shader_parameter/color_levels = 16.0
+shader_parameter/dither_strength = 0.35
+shader_parameter/chrom_aberration = 0.07
+shader_parameter/vignette_strength = 1.0
+shader_parameter/grain_strength = 0.2
+shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
+shader_parameter/tint_strength = 0.05200000247
+shader_parameter/viewport_size_override = Vector2(0, 0)
+
+[node name="effects" type="CanvasLayer" unique_id=401635859]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2035550441]
+material = SubResource("ShaderMaterial_sqa0i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="transition" parent="." unique_id=1949874444 instance=ExtResource("2_d7js4")]
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 1307.0
+offset_bottom = 729.0
+
+[node name="fade_in" parent="." unique_id=2080763635 instance=ExtResource("3_eendq")]

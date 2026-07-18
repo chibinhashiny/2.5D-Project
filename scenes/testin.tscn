@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c6evbgvm0r22"]
+
+[ext_resource type="PackedScene" uid="uid://dr7n215ebjb6g" path="res://scenes/slaughetered_forest.tscn" id="1_rre8k"]
+[ext_resource type="PackedScene" uid="uid://dvgbinr2ta0cl" path="res://scenes/scoping_camera.tscn" id="2_470qc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tx344"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_mponu"]
+sky_material = SubResource("ProceduralSkyMaterial_tx344")
+
+[sub_resource type="Environment" id="Environment_1r51i"]
+background_mode = 2
+sky = SubResource("Sky_mponu")
+tonemap_mode = 2
+
+[node name="testin" type="Node" unique_id=2131410361]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=592735308]
+environment = SubResource("Environment_1r51i")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1166339478]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="SLAUGHETERED FOREST" parent="." unique_id=1392996694 instance=ExtResource("1_rre8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.622204, 0, 8.916146)
+
+[node name="scoping_camera" parent="." unique_id=1686601999 instance=ExtResource("2_470qc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9683914, 9.239445, 14.184479)

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dsecedh6knfk8"]
+
+[ext_resource type="Environment" uid="uid://b5n41rgbbmipe" path="res://environments/starry_night_environment.tres" id="1_xmh5c"]
+[ext_resource type="PackedScene" uid="uid://niwvp7x8elrg" path="res://scenes/player.tscn" id="2_0jtq1"]
+[ext_resource type="PackedScene" uid="uid://dr7n215ebjb6g" path="res://scenes/slaughetered_forest.tscn" id="4_g83ud"]
+[ext_resource type="PackedScene" uid="uid://yn615qfp6whj" path="res://scenes/effects.tscn" id="4_xmh5c"]
+
+[node name="Lvl1" type="Node" unique_id=1562226585]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1574307521]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.84, 0.2016, 0.84, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1832396332]
+environment = ExtResource("1_xmh5c")
+
+[node name="Player" parent="." unique_id=685499049 instance=ExtResource("2_0jtq1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55028164, 0)
+
+[node name="effects" parent="." unique_id=401635859 instance=ExtResource("4_xmh5c")]
+
+[node name="SLAUGHETERED FOREST" parent="." unique_id=1392996694 instance=ExtResource("4_g83ud")]
+transform = Transform3D(0.74850285, 0, 0, 0, 0.74850285, 0, 0, 0, 0.74850285, -2.255001, -2.4855795, 6.6717644)

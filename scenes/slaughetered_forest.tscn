@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dr7n215ebjb6g"]
+
+[ext_resource type="PackedScene" uid="uid://ct8vmysifb5fc" path="res://models/SLAUGHETERED FOREST.glb" id="1_83a0l"]
+
+[node name="SLAUGHETERED FOREST" unique_id=1392996694 instance=ExtResource("1_83a0l")]
+
+[node name="Cylinder_013" parent="." index="9" unique_id=13157360]
+transform = Transform3D(-1.030172, 0, 0.49676174, 0, -19.866558, 0, -0.489336, 0, -1.045805, 28.374725, 0.8856683, -32.730194)

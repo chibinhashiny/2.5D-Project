@@ -17,6 +17,10 @@ var last_floor = false
 
 var is_damaged = false
 
+@onready var main_camera: Camera3D = $SpringArm3D/Camera3D
+@onready var scoping_camera: Camera3D = $scoping_camera
+
+
 func _ready() -> void:
 	coyote_timer.wait_time = coyote_frames / 60.0
 	
@@ -32,6 +36,15 @@ func _process(delta: float) -> void:
 		self.position.z = 0
 		global_configs.has_the_thing = false
 		global_configs.died = false		
+	
+	if Input.is_action_just_pressed("switch_cam"):
+		if main_camera.is_current():
+			scoping_camera.make_current()
+			speed = 0	
+		elif scoping_camera.is_current():
+			speed = 8
+			main_camera.make_current()	
+		
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO
@@ -64,6 +77,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("up"):
 		last_dir = "UP"
 		direction.z -= 1		
+	
 	
 	if direction.x or direction.z != 0:
 		is_moving = true

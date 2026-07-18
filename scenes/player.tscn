@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://udpmqakbajnb" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://xcdx1h3ucsa3" path="res://scenes/2d_model.tscn" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://dvgbinr2ta0cl" path="res://scenes/scoping_camera.tscn" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7up8o"]
 radius = 0.35351563
 height = 0.70703125
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g2els"]
-radius = 1.0
+margin = 0.06
+radius = 2.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_g2els"]
 viewport_path = NodePath("SubViewport")
@@ -19,6 +21,7 @@ outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=685499049 node_paths=PackedStringArray("player_sprite")]
+floor_max_angle = 1.6755161
 script = ExtResource("1_3vyb7")
 speed = 8
 fall_acceleration = 75
@@ -29,9 +32,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14648438, 0)
 shape = SubResource("CapsuleShape3D_7up8o")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=341710241]
-transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 2.94, 4.451)
+transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 2.94, 4.5269885)
 shape = SubResource("SphereShape3D_g2els")
-spring_length = -1.0
+spring_length = -0.5
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=529982857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23463821, 0.12105942)
@@ -59,6 +62,9 @@ offset_bottom = 199.0
 text = "uh yeah
 "
 label_settings = SubResource("LabelSettings_g2els")
+
+[node name="scoping_camera" parent="." unique_id=1686601999 instance=ExtResource("3_qhqgy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14099741, 0.015104294, 0.61510575)
 
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
 
