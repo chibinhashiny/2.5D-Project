@@ -1,33 +1,54 @@
 extends Camera3D
-@export var sensitivity = 0.005
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@export var mouse_sensitivity := 0.003
+@export var move_speed := 10.0
+@export var sprint_speed := 20.0
 
+var rotation_x := 0.0
+var rotation_y := 0.0
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _ready():
 	pass
-	
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
 func _input(event):
-	if event is InputEventMouse:
-		rotation.y -= event.relative.x * sensitivity
-		rotation.x -= event.relative.y * sensitivity
-		rotation.x = clamp(rotation.x, deg_to_rad(-90), deg_to_rad(90))	
-		
-func _physics_process(delta: float) -> void:
-	if self.is_current():
-		if Input.is_action_pressed("right"):
-			position.x += 1
-		
-		if Input.is_action_pressed("left"):
-			position.x -= 1
-		
-		if Input.is_action_pressed("down"):
-			position.z += 1
-		
-		if Input.is_action_pressed("up"):
-			position.z -= 1			
-	elif !self.is_current():
-		return
+	if event is InputEventMouseMotion:
+		rotation_y -= event.relative.x * mouse_sensitivity
+		rotation_x -= event.relative.y * mouse_sensitivity
+
+		rotation.x = rotation_x
+		rotation.y = rotation_y
+
+	if event.is_action_pressed("ui_cancel"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+func _process(delta):
+	var input_dir := Vector3.ZERO
+
+	if Input.is_key_pressed(KEY_W):
+		input_dir -= transform.basis.z
+
+	if Input.is_key_pressed(KEY_S):
+		input_dir += transform.basis.z
+
+	if Input.is_key_pressed(KEY_A):
+		input_dir -= transform.basis.x
+
+	if Input.is_key_pressed(KEY_D):
+		input_dir += transform.basis.x
+
+	if Input.is_key_pressed(KEY_Q):
+		input_dir -= transform.basis.y
+
+	if Input.is_key_pressed(KEY_E):
+		input_dir += transform.basis.y
+
+	if input_dir != Vector3.ZERO:
+		input_dir = input_dir.normalized()
+
+	var speed = move_speed
+
+	if Input.is_key_pressed(KEY_SHIFT):
+		speed = sprint_speed
+
+	position += input_dir * speed * delta

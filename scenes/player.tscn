@@ -31,14 +31,14 @@ player_sprite = NodePath("SubViewport/2D_model/AnimatedSprite2D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14648438, 0)
 shape = SubResource("CapsuleShape3D_7up8o")
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=529982857]
+transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 3.2022195, 4.4961433)
+size = 6.194
+
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=341710241]
 transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 2.94, 4.5269885)
 shape = SubResource("SphereShape3D_g2els")
 spring_length = -0.5
-
-[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=529982857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23463821, 0.12105942)
-size = 6.194
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=972285723]
 transform = Transform3D(1, 0, 0, 0, 0.74982744, 0.4317166, 0, -0.26583713, 1.2177112, 0, -0.1367332, 0.027098417)

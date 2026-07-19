@@ -133,6 +133,7 @@ transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 
 [connection signal="body_entered" from="shooter_man2/Area3D" to="Player" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="shooter_man3/Area3D" to="Player" method="_on_area_3d_body_entered"]
 
+[editable path="effects"]
 [editable path="shooter_man"]
 [editable path="shooter_man2"]
 [editable path="shooter_man3"]

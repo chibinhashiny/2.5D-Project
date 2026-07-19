@@ -17,11 +17,13 @@ var last_floor = false
 
 var is_damaged = false
 
-@onready var main_camera: Camera3D = $SpringArm3D/Camera3D
+@onready var main_camera: Camera3D = $Camera3D
 @onready var scoping_camera: Camera3D = $scoping_camera
 
 
 func _ready() -> void:
+	print(main_camera.position)
+	print(scoping_camera.position)
 	coyote_timer.wait_time = coyote_frames / 60.0
 	
 func _process(delta: float) -> void:
@@ -39,12 +41,21 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("switch_cam"):
 		if main_camera.is_current():
-			scoping_camera.make_current()
+			scoping_camera.make_current()	
 			speed = 0	
 		elif scoping_camera.is_current():
+			main_camera.position.y = 3.20
+			main_camera.position.z = 4.49
+			main_camera.rotation.x = -34
 			speed = 8
 			main_camera.make_current()	
-		
+	
+	if Input.is_action_just_pressed("snap_camera") and scoping_camera.is_current():
+		print(main_camera.position)
+		print(scoping_camera.position)
+		main_camera.position = scoping_camera.position
+		main_camera.rotation = scoping_camera.rotation
+		print("snappps")
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO
@@ -57,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		coyote = true
 		coyote_timer.start()
 		
-	if Input.is_action_just_pressed("jump") and (is_on_floor() or coyote):
+	if Input.is_action_just_pressed("jump") and !scoping_camera.is_current() and (is_on_floor() or coyote):
 		#is_jumping = true
 		target_velocity.y = jump_speed
 		

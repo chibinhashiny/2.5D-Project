@@ -1,5 +1,5 @@
 extends Node3D
-@onready var transition: ColorRect = $"../CanvasLayer/transition"
+@onready var transition: ColorRect = $"../effects/transition"
 
 
 # Called when the node enters the scene tree for the first time.

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cxwev58vb5378"]
+
+[ext_resource type="Environment" uid="uid://b5n41rgbbmipe" path="res://environments/starry_night_environment.tres" id="1_7pvxh"]
+[ext_resource type="PackedScene" uid="uid://niwvp7x8elrg" path="res://scenes/player.tscn" id="1_j5px3"]
+[ext_resource type="Material" uid="uid://c0d822pmarjmp" path="res://shaders/CG ahh.tres" id="2_twpsu"]
+[ext_resource type="PackedScene" uid="uid://dobyc115a6yrs" path="res://scenes/exit.tscn" id="4_kycxp"]
+[ext_resource type="PackedScene" uid="uid://h54mnl7l0tla" path="res://scenes/pickup.tscn" id="4_sqa0i"]
+[ext_resource type="PackedScene" uid="uid://yn615qfp6whj" path="res://scenes/effects.tscn" id="6_3hfy5"]
+[ext_resource type="PackedScene" uid="uid://dvgbinr2ta0cl" path="res://scenes/scoping_camera.tscn" id="8_3hfy5"]
+[ext_resource type="PackedScene" uid="uid://vybjp7uu533w" path="res://scenes/death_hit.tscn" id="8_5sfjl"]
+[ext_resource type="PackedScene" uid="uid://tgwsi8mk86ht" path="res://scenes/shooter_man.tscn" id="11_y3xxt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lrqlo"]
+
+[node name="Root" type="Node" unique_id=1434804768]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1074121231]
+environment = ExtResource("1_7pvxh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=260342757]
+transform = Transform3D(-0.8651455, -0.4551061, 0.21071725, 0.0796798, 0.29008946, 0.9536766, -0.49515092, 0.84185886, -0.21470672, 0, 0, 0)
+light_color = Color(0.8210504, 0.5775381, 0.93389755, 1)
+light_energy = 3.909
+light_indirect_energy = 2.818
+light_volumetric_fog_energy = 2.273
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=685499049 instance=ExtResource("1_j5px3")]
+
+[node name="exit" parent="." unique_id=1681503544 instance=ExtResource("4_kycxp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.249868, 6.6469083, -5.214464)
+
+[node name="pickup" parent="." unique_id=1969642115 instance=ExtResource("4_sqa0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5433488, 8.080135, -15.103074)
+
+[node name="death_hit" parent="." unique_id=334640224 instance=ExtResource("8_5sfjl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.000708, 0)
+
+[node name="effects" parent="." unique_id=401635859 instance=ExtResource("6_3hfy5")]
+
+[node name="blocks" type="Node" parent="." unique_id=132122137]
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="blocks" unique_id=1864886819]
+transform = Transform3D(21.82265, 0, 0, 0, 3.4483638, 0, 0, 0, 5.988421, 0.5124974, 0.27541852, 6.1174445)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="blocks" unique_id=666400908]
+transform = Transform3D(5.0746603, 0, 0, 0, 1.0198686, 0, 0, 0, 3.4421823, 1.3959632, 2.3952854, -1.83817)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="blocks" unique_id=1526870383]
+transform = Transform3D(4.651977, 0, 0, 0, 3.4483638, 0, 0, 0, 4.318997, -8.014266, 2.086566, 6.0906005)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D10" type="CSGMesh3D" parent="blocks" unique_id=317688848]
+transform = Transform3D(2.7597456, 0, 0, 0, 4.939164, 0, 0, 0, 2.607441, 14.856598, 1.0815737, 6.8707185)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="blocks" unique_id=1469686090]
+transform = Transform3D(2.7597456, 0, 0, 0, 0.71645147, 0, 0, 0, 2.607441, 15.047283, 1.1390655, -0.63820815)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="blocks" unique_id=260736]
+transform = Transform3D(2.7597456, 0, 0, 0, 0.71645147, 0, 0, 0, 2.607441, 13.881024, 2.227147, -5.2527823)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="blocks" unique_id=647531929]
+transform = Transform3D(2.7597456, 0, 0, 0, 6.5465293, 0, 0, 0, 2.607441, 11.813219, 1.8791583, -5.2284026)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="blocks" unique_id=127604174]
+transform = Transform3D(12.127334, 0, 0, 0, 0.81581706, 0, 0, 0, 4.318997, -12.305431, 3.1703413, -1.192008)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="blocks" unique_id=720310958]
+transform = Transform3D(7.6258707, 0, 0, 0, 1.2121556, 0, 0, 0, 6.1477375, -7.907306, 4.8876076, -8.934157)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="blocks" unique_id=76589725]
+transform = Transform3D(5.32514, 0, 0, 0, 12.207518, 0, 0, 0, 4.318997, 0.60878277, 0.7788105, -14.856773)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="blocks" unique_id=655673365]
+transform = Transform3D(4.651977, 0, 0, 0, 3.4483638, 0, 0, 0, 4.318997, -15.951801, 3.1703413, 6.1430097)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="blocks" unique_id=1999648736]
+transform = Transform3D(4.651977, 0, 0, 0, 3.4483638, 0, 0, 0, 4.318997, -0.970912, -0.64983916, -7.996289)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="blocks" unique_id=664225060]
+transform = Transform3D(21.190157, 0, 0, 0, 1, 0, 0, 0, 19.751804, 0, -1.5013282, -0.7708509)
+use_collision = true
+mesh = SubResource("BoxMesh_lrqlo")
+material = ExtResource("2_twpsu")
+
+[node name="scoping_camera" parent="." unique_id=1686601999 instance=ExtResource("8_3hfy5")]
+sensitivity = null
+
+[node name="shooter_man" parent="." unique_id=1481434254 instance=ExtResource("11_y3xxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3134694, 3.8453612, -0.65994453)
+
+[node name="shooter_man2" parent="." unique_id=2013883992 instance=ExtResource("11_y3xxt")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -15.672983, 5.199464, 5.904071)
+
+[node name="shooter_man3" parent="." unique_id=1905925397 instance=ExtResource("11_y3xxt")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 10.24669, 2.306374, 5.904071)
+
+[connection signal="body_entered" from="shooter_man/Area3D" to="Player" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="shooter_man2/Area3D" to="Player" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="shooter_man3/Area3D" to="Player" method="_on_area_3d_body_entered"]
+
+[editable path="effects"]
+[editable path="shooter_man"]
+[editable path="shooter_man2"]
+[editable path="shooter_man3"]
