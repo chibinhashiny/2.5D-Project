@@ -44,18 +44,18 @@ func _process(delta: float) -> void:
 			scoping_camera.make_current()	
 			speed = 0	
 		elif scoping_camera.is_current():
-			main_camera.position.y = 3.20
-			main_camera.position.z = 4.49
-			main_camera.rotation.x = -34
+			#main_camera.position.y = 3.20
+			#main_camera.position.z = 4.49
+			#main_camera.rotation.x = -34
 			speed = 8
 			main_camera.make_current()	
 	
-	if Input.is_action_just_pressed("snap_camera") and scoping_camera.is_current():
-		print(main_camera.position)
-		print(scoping_camera.position)
-		main_camera.position = scoping_camera.position
-		main_camera.rotation = scoping_camera.rotation
-		print("snappps")
+	#if Input.is_action_just_pressed("snap_camera") and scoping_camera.is_current():
+	#	print(main_camera.position)
+		#print(scoping_camera.position)
+		#main_camera.position = scoping_camera.position
+		#main_camera.rotation = scoping_camera.rotation
+		#print("snappps")
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector3.ZERO

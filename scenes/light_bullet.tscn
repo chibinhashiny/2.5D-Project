@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://bar53c5gm6f2y"]
 
 [ext_resource type="Script" uid="uid://ikdxitgww150" path="res://scripts/light_bullet.gd" id="1_kfimr"]
-[ext_resource type="Shader" uid="uid://b2utsu446c2ov" path="res://shaders/holographic.gdshader" id="2_cgp3w"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfypy"]
-render_priority = 0
-shader = ExtResource("2_cgp3w")
-shader_parameter/metal_color_gold = Vector3(1, 0.843, 0)
-shader_parameter/metal_color_silver = Vector3(0.75, 0.75, 0.75)
-shader_parameter/use_gold = true
-shader_parameter/roughness = 0.1
-shader_parameter/metallic = 1.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kfimr"]
+albedo_color = Color(0.7370399, 0.6953669, 0.37724352, 1)
+metallic = 0.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7pvxh"]
 radius = 0.07362703
@@ -22,7 +16,7 @@ script = ExtResource("1_kfimr")
 transform = Transform3D(0.14411733, 0, 0, 0, 0.14411733, 0, 0, 0, 0.14411733, 0, 0, 0)
 radial_segments = 7
 rings = 4
-material = SubResource("ShaderMaterial_jfypy")
+material = SubResource("StandardMaterial3D_kfimr")
 
 [node name="Area3D" type="Area3D" parent="CSGSphere3D" unique_id=907442929]
 transform = Transform3D(6.938791, 0, 0, 0, 6.938791, 0, 0, 0, 6.938791, 0, 0, 0)
